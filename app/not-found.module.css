@@ -1,0 +1,28 @@
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+.page h1,
+.page p {
+  padding-inline: var(--gutter);
+}
+.page h1 {
+  font-size: clamp(2.6rem, 7vw, 6.25rem);
+  letter-spacing: -0.05em;
+  padding-top: 18svh;
+}
+.page p {
+  font-size: 1.1875rem;
+}
+.page a {
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+.shelf {
+  height: 3rem;
+  background: linear-gradient(#ffffff, #eef8f2);
+  box-shadow: 0 1.2rem 2rem -0.6rem rgb(13 60 45 / 0.3);
+}

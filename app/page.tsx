@@ -1,24 +1,36 @@
-"use client";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Certificates from "@/components/Certificates";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Blister from "@/components/Blister";
+import Freelance from "@/components/Freelance";
+import Leaflet from "@/components/Leaflet";
+import MadeAtNojeed from "@/components/MadeAtNojeed";
+import Shelf from "@/components/Shelf";
+import Work from "@/components/Work";
+import Fusions from "@/components/products/Fusions";
+import Nabih from "@/components/products/Nabih";
+import Sandwich from "@/components/products/Sandwich";
+import School360 from "@/components/products/School360";
+import Tabibi from "@/components/products/Tabibi";
 
 export default function Home() {
   return (
-    <main>
-      <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Certificates />
-      <Projects />
-      <Contact />
-      <Footer />
-    </main>
+    <>
+      <a className="skip" href="#products">
+        Skip to the products
+      </a>
+      <main>
+        <Shelf />
+        <div id="products">
+          <MadeAtNojeed />
+          <Tabibi />
+          <Nabih />
+          <Sandwich />
+          <School360 />
+          <Fusions />
+        </div>
+        <Freelance />
+        <Work />
+        <Blister />
+        <Leaflet />
+      </main>
+    </>
   );
 }

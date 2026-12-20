@@ -1,0 +1,119 @@
+.stage {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem) minmax(0, 1fr);
+  gap: 2rem clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.areas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.areas button {
+  padding-block: 0.32rem;
+  font-size: clamp(1.4rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-align: start;
+  color: #6f6a60;
+  transition:
+    color 0.25s,
+    transform 0.45s var(--ease);
+}
+.areas button:hover {
+  color: var(--c);
+}
+.areas button[aria-pressed="true"] {
+  color: var(--c);
+  transform: translateX(0.75rem);
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.2em;
+}
+
+.phone {
+  padding: 0.6rem;
+  border-radius: 2.6rem;
+  background: #2c2b29;
+  box-shadow: 0 2.5rem 4rem -1.5rem rgb(60 50 30 / 0.45);
+}
+.phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 2.05rem;
+  background: #e7e2d9;
+  animation: show 0.4s var(--ease);
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.says {
+  min-height: 6.2em;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 560;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  animation: show 0.5s var(--ease);
+}
+.locale {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  padding: 4px;
+  border-radius: 8px;
+  background: #d3ccbe;
+}
+.locale button {
+  min-height: 2.75rem;
+  padding: 0.3rem 1.1rem;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.locale button[aria-pressed="true"] {
+  background: #2c2b29;
+  color: #fdfbf6;
+}
+.note {
+  margin-top: 1rem;
+  max-width: 24rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 60rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .areas {
+    grid-column: 1 / -1;
+    flex-flow: row wrap;
+    gap: 0.1rem 1.2rem;
+  }
+  .areas button {
+    padding-block: 0.5rem;
+  }
+  .areas button[aria-pressed="true"] {
+    transform: none;
+  }
+}
+@media (max-width: 40rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .areas button {
+    font-size: 1.2rem;
+  }
+  .phone {
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+  .says {
+    min-height: 4.9em;
+  }
+}

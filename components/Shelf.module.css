@@ -1,0 +1,312 @@
+.hero {
+  --u: min(0.8vw, 1.16svh);
+  --depth: calc(var(--u) * 20);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding-block: 1.5rem;
+}
+.me {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.6rem;
+}
+.header a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  text-decoration: none;
+}
+.header a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+
+.intro {
+  padding-top: clamp(1.25rem, 4svh, 3.25rem);
+}
+.intro h1 {
+  font-size: clamp(2.6rem, min(6.2vw, 10.4svh), 5.8rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.intro h1 span {
+  display: block;
+}
+.intro p {
+  margin-top: 1.35rem;
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+/* ---- The shelf: one 3D scene, seen from slightly above. ---- */
+
+.shelf {
+  position: relative;
+  margin-top: auto;
+  margin-bottom: calc(var(--u) * 13);
+}
+.scene {
+  position: relative;
+  padding: calc(var(--u) * 6) var(--gutter) 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(var(--u) * 4.5);
+  perspective: calc(var(--u) * 130);
+  perspective-origin: 50% -35%;
+  transform-style: preserve-3d;
+}
+.row {
+  display: contents;
+}
+
+.board,
+.row::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--depth);
+  background: linear-gradient(to top, #fbfffc, #d6efe1 85%, #c5e6d3);
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--depth) / 2)) rotateX(90deg);
+}
+.lip,
+.row::before {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(var(--u) * 5);
+  background: linear-gradient(#ffffff, #eef8f2);
+  box-shadow: 0 calc(var(--u) * 1.6) calc(var(--u) * 3) -1px rgb(13 60 45 / 0.22);
+}
+/*
+ * Drawn flat, outside the 3D scene: Chrome clips a plane this wide once it is scaled by the
+ * perspective. The offset is where the front edge of the board lands after projection.
+ */
+.lip {
+  margin-top: calc(var(--u) * 3.9);
+}
+.row::before {
+  transform: translateZ(calc(var(--depth) / 2));
+}
+
+.item {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform-style: preserve-3d;
+  animation: place 0.85s cubic-bezier(0.3, 1.25, 0.5, 1) both;
+  animation-delay: calc(0.12s + var(--i) * 0.09s);
+}
+@keyframes place {
+  from {
+    transform: translateY(-75svh) rotateZ(-5deg);
+  }
+}
+
+.link {
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  text-decoration: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: --ry 1s var(--ease);
+}
+.link[data-turning] {
+  cursor: grabbing;
+  transition: none;
+}
+.link:focus-visible {
+  outline: none;
+}
+
+.pack {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transform: translateY(var(--lift, 0)) rotateY(calc(var(--ry) + var(--nudge)));
+  transition:
+    transform 0.5s var(--ease),
+    --nudge 0.5s var(--ease);
+}
+.link[data-turning] .pack {
+  transition: none;
+}
+.link:is(:hover, :focus-visible) .pack {
+  --lift: calc(var(--u) * -1.6);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border-radius: 1.5px;
+  --facing: 0deg;
+}
+.face svg {
+  width: 100%;
+  height: 100%;
+}
+/* Light comes from the front left, so a face darkens as it turns away from it. */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #04140f;
+  opacity: calc((1 - cos(var(--ry) + var(--facing) + 22deg)) * 0.3);
+}
+
+.front {
+  transform: translateZ(calc(var(--d) * var(--u) / 2));
+}
+.back {
+  --facing: 180deg;
+  transform: rotateY(180deg) translateZ(calc(var(--d) * var(--u) / 2));
+}
+.right,
+.left {
+  width: calc(var(--d) * var(--u));
+  left: calc((var(--w) - var(--d)) * var(--u) / 2);
+  right: auto;
+}
+.right {
+  --facing: 90deg;
+  transform: rotateY(90deg) translateZ(calc(var(--w) * var(--u) / 2));
+}
+.left {
+  --facing: -90deg;
+  transform: rotateY(-90deg) translateZ(calc(var(--w) * var(--u) / 2));
+}
+.top {
+  height: calc(var(--d) * var(--u));
+  bottom: auto;
+  top: calc(var(--d) * var(--u) / -2);
+  background: var(--side);
+  transform: rotateX(90deg);
+}
+.top::after {
+  background: #ffffff;
+  opacity: 0.14;
+}
+.shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--d) * var(--u) / -2);
+  height: calc(var(--d) * var(--u));
+  background: rgb(8 50 37 / 0.5);
+  filter: blur(calc(var(--u) * 0.9));
+  /* A hair above the board, so the two planes do not fight. */
+  transform: translateY(calc(var(--lift, 0px) * -1 - var(--u) * 0.12)) rotateX(90deg) scale(1.06, 1.15);
+}
+
+/* The label clipped to the edge of the shelf, under its box. */
+.ticket {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  transform: translate3d(-50%, calc(var(--u) * 0.65), calc(var(--depth) / 2 + 6px));
+  padding: 0.2em 0.7em 0.25em;
+  display: flex;
+  gap: 0.5em;
+  font-size: clamp(0.8rem, calc(var(--u) * 1.28), 1.05rem);
+  line-height: 1.35;
+  white-space: nowrap;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.ticket strong {
+  font-weight: 650;
+}
+.link:is(:hover, :focus-visible) .ticket {
+  background: var(--rx);
+}
+.link:focus-visible .ticket {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Not enough shelf edge for the long tickets; the box already says what it is. */
+@media (max-width: 72rem), (max-height: 46rem) {
+  .ticket span {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .hero {
+    --u: min(1.36vw, 0.5rem);
+    --depth: calc(var(--u) * 16);
+    min-height: 0;
+  }
+  .header {
+    flex-direction: column;
+    padding-block: 1.1rem 0.5rem;
+  }
+  .header ul {
+    gap: 0 0.8rem;
+    font-size: 0.875rem;
+  }
+  .header a {
+    padding-block: 0.55rem;
+  }
+  .intro p {
+    font-size: 1.0625rem;
+  }
+  .shelf {
+    margin: calc(var(--u) * 8) 0 0;
+  }
+  .scene {
+    display: block;
+    padding: 0;
+    perspective: none;
+    transform-style: flat;
+  }
+  .board,
+  .lip {
+    display: none;
+  }
+  .row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: calc(var(--u) * 4);
+    perspective: calc(var(--u) * 130);
+    perspective-origin: 50% -35%;
+    margin-bottom: calc(var(--u) * 15);
+  }
+  .row::after,
+  .row::before {
+    content: "";
+  }
+  .lip,
+  .row::before {
+    height: 1.9rem;
+  }
+  .ticket {
+    font-size: 0.8125rem;
+    transform: translate3d(-50%, 0.25rem, calc(var(--depth) / 2 + 6px));
+  }
+}

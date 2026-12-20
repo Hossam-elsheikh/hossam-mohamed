@@ -1,0 +1,139 @@
+.stage {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* An accordion whose headers are the sandwich, and whose panels are the gaps between its layers. */
+.sandwich {
+  min-height: 33rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.layer {
+  position: relative;
+}
+.layer h4 {
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.layer button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 3.9rem;
+  padding-inline: 2.25rem;
+  text-align: start;
+  letter-spacing: inherit;
+  transition: transform 0.5s var(--ease);
+}
+.layer button:hover {
+  transform: translateX(0.6rem);
+}
+.layer[data-open] button {
+  transform: translateX(-0.6rem);
+}
+
+.layer[data-layer="bun"] button {
+  min-height: 9rem;
+  padding-top: 3.4rem;
+  border-radius: 50% 50% 1.2rem 1.2rem / 88% 88% 12% 12%;
+  background:
+    radial-gradient(ellipse 0.55rem 0.32rem at 34% 24%, #fff2cf 98%, transparent),
+    radial-gradient(ellipse 0.55rem 0.32rem at 47% 13%, #fff2cf 98%, transparent),
+    radial-gradient(ellipse 0.55rem 0.32rem at 60% 26%, #fff2cf 98%, transparent),
+    radial-gradient(ellipse 0.55rem 0.32rem at 73% 20%, #fff2cf 98%, transparent),
+    radial-gradient(ellipse 0.55rem 0.32rem at 84% 44%, #fff2cf 98%, transparent),
+    #ffc44d;
+}
+.layer[data-layer="lettuce"] button {
+  margin-inline: -0.6rem;
+  width: calc(100% + 1.2rem);
+  padding-inline: 2.85rem;
+  padding-bottom: 0.9rem;
+  color: #f3ffe9;
+  background: #2f7a1f;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.8rem) no-repeat,
+    radial-gradient(circle at 50% 0, #000 0.78rem, transparent 0.82rem) 0 100% / 1.6rem 0.85rem repeat-x;
+}
+.layer[data-layer="cheese"] button {
+  background: #fff0a8;
+  min-height: 4.9rem;
+  padding-bottom: 1rem;
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 88% 74%, 79% 100%, 70% 74%, 46% 74%, 36% 94%, 26% 74%, 0 74%);
+}
+.layer[data-layer="tomato"] button {
+  color: #fff4ef;
+  background: #b92a13;
+  border-radius: 1.2rem;
+}
+.layer[data-layer="base"] button {
+  min-height: 5.2rem;
+  background: #ffc44d;
+  border-radius: 0.9rem 0.9rem 2.8rem 2.8rem;
+}
+.layer button:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.2em;
+}
+
+.filling {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease);
+}
+.filling p {
+  overflow: hidden;
+  padding-inline: 2.25rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  max-width: 34rem;
+}
+.filling p::before,
+.filling p::after {
+  content: "";
+  display: block;
+  height: 0.9rem;
+}
+.layer[data-open] .filling {
+  grid-template-rows: 1fr;
+}
+
+.video {
+  display: block;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  font-weight: 600;
+}
+.video img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.9rem;
+  border-radius: 8px;
+  transition: transform 0.6s var(--ease);
+}
+.video:hover img {
+  transform: scale(1.02) rotate(-0.6deg);
+}
+
+@media (max-width: 55.99rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sandwich {
+    min-height: 31.5rem;
+  }
+  .layer button {
+    padding-inline: 1.5rem;
+  }
+  .filling p {
+    padding-inline: 1.5rem;
+  }
+}

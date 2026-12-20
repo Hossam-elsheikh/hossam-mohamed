@@ -1,0 +1,115 @@
+.stage {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.readout img {
+  width: clamp(8rem, 15vw, 13rem);
+  height: auto;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: #fff;
+  animation: swap 0.45s var(--ease);
+}
+@keyframes swap {
+  from {
+    transform: scale(0.82) rotate(-8deg);
+  }
+}
+.readout h4 {
+  margin-top: 1.4rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.readout p {
+  margin-top: 0.8rem;
+  min-height: 4.3em;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  max-width: 26rem;
+}
+
+/* Modules slot together edge to edge, like the Odoo apps they are. */
+.modules {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0a3f9f;
+}
+.modules button {
+  width: 100%;
+  height: 100%;
+  min-height: 10.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.9rem;
+  text-align: start;
+  background: #fff;
+  color: #0a1f4f;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.2;
+  transition: background 0.2s;
+}
+.modules img {
+  width: 4.75rem;
+  height: auto;
+  margin: -0.3rem;
+  transition: transform 0.4s var(--ease);
+}
+.modules button[aria-pressed="true"] {
+  background: #ffdf6b;
+}
+.modules button[aria-pressed="true"] img {
+  transform: scale(1.12);
+}
+.modules button:focus-visible {
+  outline: 4px solid #0a1f4f;
+  outline-offset: -4px;
+}
+
+@media (max-width: 60rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .readout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.4rem;
+    align-items: center;
+  }
+  .readout img {
+    width: 6.5rem;
+    grid-row: span 2;
+  }
+  .readout h4 {
+    margin-top: 0;
+    align-self: end;
+  }
+  .readout p {
+    min-height: 5.6em;
+    font-size: 1.0625rem;
+  }
+}
+@media (max-width: 40rem) {
+  .modules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .modules button {
+    min-height: 7.6rem;
+    padding: 0.55rem;
+    font-size: 0.8125rem;
+  }
+  .modules img {
+    width: 3.6rem;
+  }
+}

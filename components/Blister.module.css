@@ -1,0 +1,173 @@
+.section {
+  padding-block: calc(var(--section) * 0.4) var(--section);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+.section h2 {
+  font-size: clamp(2.6rem, 6.4vw, 5.75rem);
+  letter-spacing: -0.05em;
+}
+.intro {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+}
+
+.foil {
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: clamp(0.6rem, 1.6vw, 1.4rem);
+  border-radius: 20px;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.28) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgb(70 85 92 / 0.13) 0 1px, transparent 1px 5px),
+    linear-gradient(112deg, #c3cace, #eef1f2 24%, #bcc4c9 46%, #e6eaec 68%, #b3bcc1);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    0 1.6rem 2.4rem -1rem rgb(13 60 45 / 0.42);
+}
+
+.foil button {
+  width: 100%;
+  padding: 0.75rem 0.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.6rem;
+}
+.bubble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 5.4rem);
+  aspect-ratio: 1 / 1.72;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 62%, rgb(50 65 72 / 0.34), rgb(50 65 72 / 0.1) 72%);
+  box-shadow:
+    inset 0.25rem 0.3rem 0.5rem rgb(40 55 62 / 0.4),
+    inset -0.2rem -0.2rem 0.4rem rgb(255 255 255 / 0.85),
+    0 0 0 2px rgb(255 255 255 / 0.4);
+}
+/* The shine on the plastic dome. */
+.bubble::after {
+  content: "";
+  position: absolute;
+  inset: 9% 58% 46% 19%;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.62);
+  filter: blur(2px);
+  pointer-events: none;
+}
+.pill {
+  width: 64%;
+  height: 79%;
+  border-radius: 999px;
+  background: linear-gradient(var(--c) 50%, #fdfefd 50%);
+  box-shadow:
+    inset -0.35rem 0 0.6rem rgb(0 0 0 / 0.2),
+    0 0.25rem 0.5rem rgb(30 40 45 / 0.4);
+  transition: transform 0.3s var(--ease);
+}
+.foil button:hover .pill {
+  transform: scale(0.95);
+}
+.foil button:active .pill {
+  transform: scale(0.86);
+}
+
+/* Pressed out: the capsule is gone and the foil behind it is torn. */
+.foil button[data-popped] .pill {
+  animation: pop 0.5s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+@keyframes pop {
+  25% {
+    transform: scale(0.84);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(3.5rem) rotate(24deg) scale(0.5);
+    opacity: 0;
+  }
+}
+.foil button[data-popped] .bubble::before {
+  content: "";
+  position: absolute;
+  inset: 13% 20%;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 66% 7%, 80% 5%, 88% 22%, 100% 33%, 92% 50%, 99% 68%, 84% 78%, 79% 95%, 58% 92%, 46% 100%, 32% 91%, 15% 93%, 14% 75%, 0 62%, 9% 46%, 2% 28%, 17% 20%, 25% 4%);
+  animation: tear 0.2s 0.14s both;
+}
+@keyframes tear {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+.name {
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-size: clamp(0.78rem, 1.2vw, 1rem);
+  font-weight: 600;
+  color: #1d2b30;
+}
+.foil button[aria-pressed="true"] .name {
+  background: var(--ink);
+  color: var(--paper);
+}
+.foil button:focus-visible {
+  outline: none;
+}
+.foil button:focus-visible .bubble {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.certificate {
+  animation: slip 0.6s 0.1s var(--ease) both;
+}
+@keyframes slip {
+  from {
+    transform: translateY(-2.5rem) rotate(-3deg);
+    opacity: 0;
+  }
+}
+.certificate img {
+  width: 100%;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+  object-position: 0 100%;
+}
+.certificate figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 8.4rem;
+  margin-top: 1.25rem;
+}
+.certificate strong {
+  font-size: 1.4rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.certificate span {
+  margin-top: 0.4rem;
+}
+.certificate figcaption a {
+  margin-top: 0.35rem;
+  padding-block: 0.4rem;
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 60rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
